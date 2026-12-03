@@ -27,6 +27,8 @@
 
 ## 📦 Install
 
+**Requirements:** macOS 12 Monterey or later, Safari 15.4 or later. Runs natively on both Apple Silicon and Intel Macs.
+
 1. Download **`Floatly.dmg`** from the [latest release](https://github.com/LeoYaman/floatly/releases/latest).
 2. Open it and drag **Floatly** into **Applications**.
 3. Open Floatly once. macOS will warn that it can't verify the developer — click **Done**, then go to
@@ -52,7 +54,7 @@ Requires Xcode on macOS.
 ```bash
 git clone https://github.com/LeoYaman/floatly.git
 cd floatly
-xcodebuild -project Floatly.xcodeproj -scheme Floatly -configuration Release build
+xcodebuild -project Floatly.xcodeproj -scheme Floatly -configuration Release -destination "generic/platform=macOS" build
 ```
 
 ## 📁 Project layout
