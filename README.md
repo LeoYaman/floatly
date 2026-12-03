@@ -17,7 +17,7 @@
 ## ✨ Features
 
 - **One click** — hit the toolbar button and the video pops out.
-- **Keyboard shortcut** — <kbd>⌥ Option</kbd> + <kbd>P</kbd> (<kbd>Alt</kbd> + <kbd>P</kbd> on Windows/Linux).
+- **Keyboard shortcut** — <kbd>⌥ Option</kbd> + <kbd>P</kbd>.
 - **Picks the right video** — the one that's playing, otherwise the biggest one on the page.
 - **Toggle** — press again to bring the video back.
 - **Private by design** — no tracking, no network requests, and it only touches the tab you click it on.
@@ -38,12 +38,6 @@
 > xattr -dr com.apple.quarantine /Applications/Floatly.app
 > ```
 
-### Chrome, Edge, Brave, Arc
-
-1. Download the source (`Code → Download ZIP`) and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder.
-
 ## 🎬 Usage
 
 1. Open a page with a video (YouTube, Twitch, news sites, course platforms…).
@@ -59,8 +53,6 @@ git clone https://github.com/LeoYaman/floatly.git
 cd floatly
 xcodebuild -project safari/Floatly/Floatly.xcodeproj -scheme Floatly -configuration Release build
 ```
-
-The web extension itself is plain JavaScript (`manifest.json` + `background.js`), so there's nothing to build for Chrome.
 
 ## 📁 Project layout
 
