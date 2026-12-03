@@ -50,6 +50,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
     private var isSearching = false
     private var sidebarOpen = false
     private let sidebarWidth: CGFloat = 320
+    private var sidebarShift: CGFloat = 0
 
     override var canBecomeKey: Bool { true }
 
@@ -110,11 +111,18 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
         sidebarOpen = open
         var target = frame
         target.size.width += open ? sidebarWidth : -sidebarWidth
-        if let visible = screen?.visibleFrame, target.maxX > visible.maxX {
-            target.origin.x = max(visible.minX, visible.maxX - target.width)
+        if open {
+            if let visible = screen?.visibleFrame, target.maxX > visible.maxX {
+                target.origin.x = max(visible.minX, visible.maxX - target.width)
+            }
+            sidebarShift = frame.origin.x - target.origin.x
+        } else {
+            target.origin.x += sidebarShift
+            sidebarShift = 0
         }
         contentAspectRatio = open ? contentRect(forFrameRect: target).size : NSSize(width: 16, height: 9)
         setFrame(target, display: true, animate: true)
+        webView.evaluateJavaScript("window.dispatchEvent(new Event('resize'))", in: nil, in: .defaultClient)
     }
 
     func deliver(_ json: String) {
