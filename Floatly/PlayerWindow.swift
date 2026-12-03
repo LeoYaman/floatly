@@ -267,12 +267,12 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
       const video = () => document.querySelector("video");
 
       const panel = el("div", { id: "pp-search", className: "pp-panel" });
-      const query = el("input", { id: "pp-query", type: "search", placeholder: "YouTube'da ara", autocomplete: "off" });
+      const query = el("input", { id: "pp-query", type: "search", placeholder: "Search YouTube", autocomplete: "off" });
       const results = el("div", { id: "pp-results" });
 
       function buildSearch() {
         const close = closeButton(closeSearch);
-        const go = el("button", { id: "pp-search-go", title: "Ara" });
+        const go = el("button", { id: "pp-search-go", title: "Search" });
         go.append(icon("M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"));
         go.onclick = () => runSearch(query.value.trim());
         const row = el("div", { className: "pp-search-row" });
@@ -301,7 +301,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
       }
 
       function closeButton(onclick) {
-        const b = el("button", { className: "pp-close", title: "Kapat" });
+        const b = el("button", { className: "pp-close", title: "Close" });
         b.append(icon("M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"));
         b.onclick = onclick;
         return b;
@@ -312,7 +312,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
 
       function buildSave() {
         const row = el("div", { className: "pp-search-row" });
-        row.append(el("div", { className: "pp-panel-title", textContent: "Oynatma listesine kaydet" }), closeButton(closeSave));
+        row.append(el("div", { className: "pp-panel-title", textContent: "Save to playlist" }), closeButton(closeSave));
         savePanel.append(row, lists);
         return savePanel;
       }
@@ -324,7 +324,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
       function openSave() {
         savePanel.classList.add("pp-open");
         send({ searching: true });
-        listStatus("Listeler yükleniyor…");
+        listStatus("Loading playlists…");
         send({ playlists: true });
       }
 
@@ -334,14 +334,14 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
       }
 
       const errors = {
-        "not-signed-in": "Safari'de YouTube hesabına giriş yapılmamış.",
-        "no-tab": "Safari'de açık bir YouTube sekmesi bulunamadı.",
+        "not-signed-in": "You're not signed in to YouTube in Safari.",
+        "no-tab": "No open YouTube tab found in Safari.",
       };
 
       window.ppReceive = (result) => {
         if (result.kind === "playlists") {
-          if (result.error) return listStatus(errors[result.error] || "Listeler alınamadı.");
-          if (!result.playlists?.length) return listStatus("Oynatma listesi bulunamadı.");
+          if (result.error) return listStatus(errors[result.error] || "Couldn't load playlists.");
+          if (!result.playlists?.length) return listStatus("No playlists found.");
           lists.replaceChildren(...result.playlists.map((p) => {
             const item = el("label", { className: "pp-playlist" });
             const box = el("input", { type: "checkbox", checked: p.saved });
@@ -401,7 +401,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
 
       async function runSearch(text) {
         if (!text) return;
-        status("Aranıyor…");
+        status("Searching…");
         try {
           const videos = collect(await initialData(`/results?search_query=${encodeURIComponent(text)}`), "videoRenderer")
             .filter((v) => v.videoId)
@@ -411,9 +411,9 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
               channel: v.ownerText?.runs?.[0]?.text || "",
               length: v.lengthText?.simpleText || "",
             }));
-          videos.length ? renderVideos(results, videos) : status("Sonuç bulunamadı.");
+          videos.length ? renderVideos(results, videos) : status("No results.");
         } catch {
-          status("Arama başarısız oldu.");
+          status("Search failed.");
         }
       }
 
@@ -422,7 +422,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
 
       function buildMore() {
         const row = el("div", { className: "pp-search-row" });
-        row.append(el("div", { className: "pp-panel-title", textContent: "Önerilen videolar" }), closeButton(closeMore));
+        row.append(el("div", { className: "pp-panel-title", textContent: "Related videos" }), closeButton(closeMore));
         morePanel.append(row, related);
         return morePanel;
       }
@@ -438,7 +438,7 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
       }
 
       async function loadRelated() {
-        relatedStatus("Öneriler yükleniyor…");
+        relatedStatus("Loading related videos…");
         const id = location.pathname.split("/").pop();
         try {
           const data = await initialData(`/watch?v=${encodeURIComponent(id)}`);
@@ -457,9 +457,9 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
                 length: badge?.text || "",
               };
             });
-          videos.length ? renderVideos(related, videos) : relatedStatus("Öneri bulunamadı.");
+          videos.length ? renderVideos(related, videos) : relatedStatus("No related videos.");
         } catch {
-          relatedStatus("Öneriler alınamadı.");
+          relatedStatus("Couldn't load related videos.");
         }
       }
 
@@ -473,16 +473,16 @@ final class PlayerWindow: NSPanel, WKScriptMessageHandler {
         const bar = el("div", { id: "pp-bar" });
         const seek = el("input", { id: "pp-seek", type: "range", min: 0, max: 1000, value: 0 });
         const time = el("span", { id: "pp-time", textContent: "0:00 / 0:00" });
-        const play = button("Oynat / Duraklat",
+        const play = button("Play / Pause",
           icon("M8 5v14l11-7z", null, "pp-play"),
           icon("M6 19h4V5H6v14zm8-14v14h4V5h-4z", null, "pp-pause"));
-        const prev = button("Önceki video", icon("M6 6h2v12H6zm3.5 6l8.5 6V6z"));
-        const back = button("10 sn geri", icon("M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z", "10"));
-        const fwd = button("10 sn ileri", icon("M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z", "10"));
-        const next = button("Sonraki video", icon("M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"));
-        const search = button("Ara", icon("M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"));
-        const save = button("Kaydet", icon("M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"));
-        const more = button("Daha fazla", icon("M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"));
+        const prev = button("Previous video", icon("M6 6h2v12H6zm3.5 6l8.5 6V6z"));
+        const back = button("Back 10 seconds", icon("M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z", "10"));
+        const fwd = button("Forward 10 seconds", icon("M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z", "10"));
+        const next = button("Next video", icon("M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"));
+        const search = button("Search", icon("M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"));
+        const save = button("Save", icon("M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"));
+        const more = button("More", icon("M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"));
         search.style.marginLeft = "auto";
         search.onclick = openSearch;
         save.onclick = openSave;

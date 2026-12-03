@@ -45,8 +45,6 @@
 2. Click the Floatly button in the toolbar or in YouTube's player controls — or press <kbd>⌥</kbd> <kbd>P</kbd>.
 3. Keep working. Drag, resize, search or save from the floating window.
 
-> The player interface is currently in Turkish; English is on the way.
-
 ## 🛠 Build from source
 
 Requires Xcode on macOS.

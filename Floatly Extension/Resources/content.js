@@ -123,8 +123,8 @@ function addYouTubeButton() {
     if (attr.name !== "class" && attr.name !== "style") button.removeAttribute(attr.name);
   }
   button.className = "ytp-button popup-pip-button";
-  button.title = "Pop-up oynatıcıda aç (⌥P)";
-  button.setAttribute("aria-label", "Pop-up oynatıcıda aç");
+  button.title = "Open in Floatly (⌥P)";
+  button.setAttribute("aria-label", "Open in Floatly");
 
   const svg = button.querySelector("svg");
   svg.setAttribute("viewBox", "0 0 24 24");
