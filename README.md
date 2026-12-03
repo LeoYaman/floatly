@@ -3,9 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LeoYaman/floatly/releases/latest"><img src="https://img.shields.io/github/v/release/LeoYaman/floatly?style=for-the-badge&color=3B5BDB&label=download" alt="Latest release"></a>
+  <a href="https://github.com/LeoYaman/floatly/releases/latest/download/Floatly.dmg"><img src="https://img.shields.io/badge/Download-Floatly.dmg-3B5BDB?style=for-the-badge&logo=apple&logoColor=white" alt="Download Floatly.dmg"></a>
   <img src="https://img.shields.io/badge/Safari-macOS-0E1430?style=for-the-badge&logo=safari&logoColor=white" alt="Safari">
-  <img src="https://img.shields.io/badge/Chrome-MV3-0E1430?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome">
 </p>
 
 <p align="center">
