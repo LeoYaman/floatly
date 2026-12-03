@@ -17,6 +17,7 @@
       "children": [
         { "path": "AppDelegate.swift", "target-membership": [ "Floatly/compile-sources" ] },
         { "path": "ViewController.swift", "target-membership": [ "Floatly/compile-sources" ] },
+        { "path": "PlayerWindow.swift", "target-membership": [ "Floatly/compile-sources" ] },
         {
           "kind": "variant-group",
           "name": "Main.storyboard",
@@ -62,9 +63,10 @@
           "path": "<PROJECT>/Floatly Extension",
           "name": "Resources",
           "children": [
-            { "path": "../../../background.js", "target-membership": [ "Floatly Extension/resources" ] },
-            { "path": "../../../icons", "target-membership": [ "Floatly Extension/resources" ] },
-            { "path": "../../../manifest.json", "target-membership": [ "Floatly Extension/resources" ] },
+            { "path": "Resources/background.js", "target-membership": [ "Floatly Extension/resources" ] },
+            { "path": "Resources/images", "target-membership": [ "Floatly Extension/resources" ] },
+            { "path": "Resources/manifest.json", "target-membership": [ "Floatly Extension/resources" ] },
+            { "path": "Resources/content.js", "target-membership": [ "Floatly Extension/resources" ] },
           ],
         },
         { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "Floatly Extension/compile-sources" ] },
@@ -74,15 +76,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Floatly.app", "id": "BFD84A2230C1D86B00DF84C8", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/Floatly Extension.appex", "id": "BFD84A3D30C1D86D00DF84C8", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Floatly/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/Floatly.app", "id": "BFFC433830C1BCA300EAE421", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Floatly Extension.appex", "id": "BFFC435330C1BCA500EAE421", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Floatly/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
       "name": "Floatly",
-      "id": "BFD84A2130C1D86B00DF84C8",
+      "id": "BFFC433730C1BCA300EAE421",
       "product": "Products/Floatly.app",
       "product-type": "application",
       "dependencies": [
@@ -119,7 +121,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "0.1.0",
+        "MARKETING_VERSION": "1.0.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
@@ -138,7 +140,7 @@
       },
     }, {
       "name": "Floatly Extension",
-      "id": "BFD84A3C30C1D86D00DF84C8",
+      "id": "BFFC435230C1BCA500EAE421",
       "product": "Products/Floatly Extension.appex",
       "product-type": "app-extension",
       "build-phases": [
@@ -162,7 +164,7 @@
           "@executable_path/../../../../Frameworks",
         ],
         "MACOSX_DEPLOYMENT_TARGET": "12.0",
-        "MARKETING_VERSION": "0.1.0",
+        "MARKETING_VERSION": "1.0.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",

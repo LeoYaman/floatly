@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Floatly",
+  "version": "1.0.0",
+  "description": "Watch YouTube in a floating window that stays on top of every app.",
+  "icons": {
+    "48": "images/icon-48.png",
+    "96": "images/icon-96.png",
+    "128": "images/icon-128.png",
+    "256": "images/icon-256.png",
+    "512": "images/icon-512.png"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Open in Floatly (⌥P)",
+    "default_icon": {
+      "16": "images/toolbar-16.png",
+      "32": "images/toolbar-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ],
+  "permissions": ["activeTab", "nativeMessaging", "storage", "tabs"]
+}

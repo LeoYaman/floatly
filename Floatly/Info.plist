@@ -4,5 +4,16 @@
 <dict>
 	<key>SFSafariWebExtensionConverterVersion</key>
 	<string>27.2</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.leoyaman.floatly</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>floatly</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

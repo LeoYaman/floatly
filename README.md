@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/banner.png" alt="Floatly — any web video, floating on top" width="100%">
+  <img src="brand/banner.png" alt="Floatly — YouTube, floating on top" width="100%">
 </p>
 
 <p align="center">
@@ -8,60 +8,62 @@
 </p>
 
 <p align="center">
-  <b>Pop any video out of the page and keep watching while you work.</b><br>
-  One click (or <kbd>⌥</kbd> <kbd>P</kbd>) and the video floats above every window.
+  <b>Keep YouTube playing in a floating window above every app.</b><br>
+  One click (or <kbd>⌥</kbd> <kbd>P</kbd>) and the video pops out of Safari.
 </p>
 
 ---
 
 ## ✨ Features
 
-- **One click** — hit the toolbar button and the video pops out.
-- **Keyboard shortcut** — <kbd>⌥ Option</kbd> + <kbd>P</kbd>.
-- **Picks the right video** — the one that's playing, otherwise the biggest one on the page.
-- **Toggle** — press again to bring the video back.
-- **Private by design** — no tracking, no network requests, and it only touches the tab you click it on.
+- **Floating player** — YouTube opens in its own window that stays on top of every app, even when Safari is in the background.
+- **Picks up where you are** — playback continues from the same second, and the window follows the Safari tab's queue.
+- **Drag anywhere** — move the window by dragging the video; a click still plays and pauses.
+- **Search inside the player** — find and play another YouTube video without going back to Safari.
+- **Save to playlists** — add the current video to your YouTube playlists using the account you're signed in with in Safari.
+- **Related videos** — the *More* button opens a sidebar with suggestions that stays open as you switch videos.
+- **Works beyond YouTube** — on other sites Floatly pops the video into macOS Picture-in-Picture.
+- **Keyboard shortcut** — <kbd>⌥ Option</kbd> + <kbd>P</kbd>, plus a Floatly button right in YouTube's player controls.
 
 ## 📦 Install
 
-### Safari (macOS)
-
 1. Download **`Floatly.dmg`** from the [latest release](https://github.com/LeoYaman/floatly/releases/latest).
 2. Open it and drag **Floatly** into **Applications**.
-3. Open Floatly once. macOS will warn that it can't verify the developer — go to
+3. Open Floatly once. macOS will warn that it can't verify the developer — click **Done**, then go to
    **System Settings → Privacy & Security** and click **Open Anyway**.
 4. In Safari, open **Settings → Extensions** and tick **Floatly**.
 
 > [!NOTE]
-> Floatly isn't notarized by Apple yet, which is why step 3 is needed. If the button doesn't show up, you can also run:
+> Floatly isn't notarized by Apple yet, which is why step 3 is needed. Alternatively, after step 2 run:
 > ```bash
 > xattr -dr com.apple.quarantine /Applications/Floatly.app
 > ```
 
 ## 🎬 Usage
 
-1. Open a page with a video (YouTube, Twitch, news sites, course platforms…).
-2. Click the Floatly button or press <kbd>⌥</kbd> <kbd>P</kbd>.
-3. Drag and resize the floating window wherever you like. Press again to close it.
+1. Open a YouTube video in Safari.
+2. Click the Floatly button in the toolbar or in YouTube's player controls — or press <kbd>⌥</kbd> <kbd>P</kbd>.
+3. Keep working. Drag, resize, search or save from the floating window.
 
-> Videos inside embedded players from another site (iframes) aren't supported yet.
+> The player interface is currently in Turkish; English is on the way.
 
 ## 🛠 Build from source
+
+Requires Xcode on macOS.
 
 ```bash
 git clone https://github.com/LeoYaman/floatly.git
 cd floatly
-xcodebuild -project safari/Floatly/Floatly.xcodeproj -scheme Floatly -configuration Release build
+xcodebuild -project Floatly.xcodeproj -scheme Floatly -configuration Release build
 ```
 
 ## 📁 Project layout
 
 ```
-manifest.json     Extension manifest (MV3)
-background.js     Picture-in-Picture toggle
-icons/            Toolbar and store icons
-safari/           Xcode project that wraps the extension for Safari
-brand/            Logo, wordmark and banner
+Floatly/               macOS app: floating player window (PlayerWindow.swift)
+Floatly Extension/     Safari web extension (content script, background, manifest)
+Floatly.xcodeproj      Xcode project
+brand/                 Logo, banner and DMG artwork
 ```
 
 <p align="center"><sub>Made with ☕ by <a href="https://github.com/LeoYaman">LeoYaman</a></sub></p>
