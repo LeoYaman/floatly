@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440">
+  <rect width="660" height="440" fill="#F4F6FD"/>
+  <text x="330" y="44" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1C2541">Drag Floatly to Applications</text>
+  <path d="M262 150 H 388" stroke="#3B5BDB" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12"/>
+  <path d="M384 136 L 402 150 L 384 164" fill="none" stroke="#3B5BDB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="30" y="262" width="600" height="156" rx="14" fill="#FFFFFF" stroke="#D9DFF5"/>
+  <text x="54" y="294" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="15" font-weight="600" fill="#1C2541">First launch: macOS will say it can't verify Floatly</text>
+
+  <circle cx="66" cy="326" r="12" fill="#3B5BDB"/>
+  <text x="66" y="331" text-anchor="middle" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="88" y="331" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="14" fill="#2B3456">Click <tspan font-weight="600">Done</tspan> (not Move to Trash).</text>
+
+  <circle cx="66" cy="358" r="12" fill="#3B5BDB"/>
+  <text x="66" y="363" text-anchor="middle" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="88" y="363" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="14" fill="#2B3456">Open <tspan font-weight="600">System Settings → Privacy &amp; Security</tspan> → <tspan font-weight="600">Open Anyway</tspan>.</text>
+
+  <circle cx="66" cy="390" r="12" fill="#3B5BDB"/>
+  <text x="66" y="395" text-anchor="middle" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="88" y="395" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="14" fill="#2B3456">In Safari: <tspan font-weight="600">Settings → Extensions</tspan> → tick <tspan font-weight="600">Floatly</tspan>.</text>
+</svg>
